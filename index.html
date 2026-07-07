@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIR/WRITE — Hand-Tracked Sky Canvas</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="eyebrow">gesture input · zero gravity ink</div>
+    <div class="brand">AIR<span>/</span>WRITE</div>
+  </div>
+  <div class="status">
+    <span class="dot" id="statusDot"></span>
+    <span id="statusText">camera offline</span>
+  </div>
+</header>
+
+<div class="stage" id="stage">
+  <video id="video" playsinline></video>
+  <canvas id="trailCanvas"></canvas>
+  <canvas id="hudCanvas"></canvas>
+
+  <div class="corner-label tl">SIG.CAM_01</div>
+  <div class="corner-label tr" id="fpsLabel">-- FPS</div>
+  <div class="corner-label bl" id="handLabel">NO HAND DETECTED</div>
+  <div class="gesture-badge" id="gestureBadge">standby</div>
+
+  <div class="placeholder" id="placeholder">
+    <h2>Point your camera at your hand</h2>
+    <p>This runs entirely in your browser — nothing is uploaded. Raise your index finger to write in the air; the trail streams onto this monitor in real time.</p>
+    <button class="btn" id="startBtn">Enable Camera</button>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="control-group">
+    <span class="label-sm">ink</span>
+    <div class="swatches">
+      <div class="swatch active" style="background:#39ff88" data-color="#39ff88"></div>
+      <div class="swatch" style="background:#4fd8e0" data-color="#4fd8e0"></div>
+      <div class="swatch" style="background:#ffb02e" data-color="#ffb02e"></div>
+      <div class="swatch" style="background:#ff5d8f" data-color="#ff5d8f"></div>
+      <div class="swatch" style="background:#e7ece9" data-color="#e7ece9"></div>
+    </div>
+  </div>
+  <div class="control-group">
+    <span class="label-sm">stroke</span>
+    <input type="range" id="brushSize" min="2" max="18" value="6">
+  </div>
+  <div class="control-group">
+    <button class="btn secondary" id="clearBtn">Clear</button>
+    <button class="btn secondary" id="saveBtn">Save PNG</button>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item">
+    <span class="g">☝️</span>
+    <div class="t">Index up, rest curled</div>
+    <div class="d">Pen down — draws a glowing trail wherever your fingertip moves.</div>
+  </div>
+  <div class="legend-item">
+    <span class="g">✊</span>
+    <div class="t">Closed fist / hand lowered</div>
+    <div class="d">Pen up — move freely without leaving a mark.</div>
+  </div>
+  <div class="legend-item">
+    <span class="g">✋</span>
+    <div class="t">Open palm, all fingers out</div>
+    <div class="d">Wipes the monitor clean, held for a moment.</div>
+  </div>
+</div>
+
+<footer>
+  Hand tracking runs locally via MediaPipe Hands (loaded from a CDN) — no video ever leaves your device.
+  Works best in good, even lighting with your hand a couple feet from the camera.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+<script src="script.js"></script>
+</body>
+</html>
